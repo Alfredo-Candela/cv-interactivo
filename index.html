@@ -1038,6 +1038,294 @@
     .fill-emerald { background: linear-gradient(90deg, #10b981, #34d399); }
 
     /* ==========================================================================
+       PORTADA CON VÍDEO DESTACADO Y KPI STRIP
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-video-showcase {
+      background: var(--grad-card);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-soft), 0 0 50px rgba(59, 130, 246, 0.2);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-video-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--grad-main);
+    }
+
+    .hero-video-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding: 0 0.25rem;
+    }
+
+    .hero-video-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-video-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #050811;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding: 0 0.25rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .hero-kpi-pill {
+      background: rgba(16, 24, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      transition: var(--transition-fast);
+    }
+
+    .hero-kpi-pill:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+      background: rgba(22, 34, 59, 0.85);
+    }
+
+    .kpi-mini-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: rgba(59, 130, 246, 0.14);
+      flex-shrink: 0;
+    }
+
+    .kpi-mini-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .kpi-mini-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SECCIÓN EXPERIENCIA PROFESIONAL, VOLUNTARIADO Y FORMACIÓN CON LOGOS
+       ========================================================================== */
+    .exp-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .org-card {
+      background: var(--grad-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-normal);
+    }
+
+    .org-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--grad-cyan-blue));
+      opacity: 0.85;
+    }
+
+    .org-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-soft), var(--shadow-glow);
+    }
+
+    .org-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .org-logo-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .org-logo-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .org-meta-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .org-meta-company {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-top: 0.15rem;
+    }
+
+    .org-period-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .org-type-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.02em;
+    }
+
+    .pill-work { background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.3); }
+    .pill-uni { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .pill-vol { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .org-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .org-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .org-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary-cyan);
+      font-weight: 700;
+    }
+
+    .org-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .org-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    .edu-grade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.8rem;
+      width: fit-content;
+    }
+
+    /* ==========================================================================
        FOOTER
        ========================================================================== */
     .site-footer {
@@ -1056,6 +1344,15 @@
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .exp-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -1078,8 +1375,12 @@
       .videos-showcase-grid {
         grid-template-columns: 1fr;
       }
-      .kpi-grid {
+      .kpi-grid,
+      .hero-kpi-strip {
         grid-template-columns: 1fr;
+      }
+      .nav-actions .nav-link {
+        display: none;
       }
     }
   </style>
@@ -1105,6 +1406,8 @@
       </a>
       
       <nav class="nav-actions" aria-label="Navegación principal">
+        <a href="#experiencia" class="nav-link">Experiencia</a>
+        <a href="#formacion" class="nav-link">Formación</a>
         <a href="#videos" class="nav-link">Vídeos (10s)</a>
         <a href="#habilidades" class="nav-link">Habilidades</a>
         <a href="#chat" class="btn-cta-chat">
@@ -1165,39 +1468,316 @@
           </div>
         </div>
 
-        <!-- Tarjeta de Métricas Clave -->
-        <div class="hero-visual-card">
-          <div style="font-size: 0.82rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.4rem;">
-            ⚡ Resumen Ejecutivo
+        <!-- Vídeo de presentación principal al inicio de la web -->
+        <div class="hero-video-showcase" aria-label="Vídeo de presentación principal">
+          <div class="hero-video-topbar">
+            <span class="hero-video-label">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Presentación · Quién soy
+            </span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #facc15; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.3); padding: 0.2rem 0.6rem; border-radius: 999px;">
+              ⏱️ 00:10
+            </span>
           </div>
 
-          <div class="kpi-grid">
-            <div class="kpi-box">
-              <div class="kpi-icon">🎓</div>
-              <div class="kpi-number">8,0 / 10</div>
-              <div class="kpi-label">Nota media (Últimos 2 años)</div>
-            </div>
+          <div class="hero-video-frame">
+            <video controls playsinline preload="metadata" aria-label="Vídeo de presentación de Alfredo Candela">
+              <source src="videos/pitch.mp4" type="video/mp4">
+              Tu navegador no soporta vídeo MP4.
+            </video>
+          </div>
 
-            <div class="kpi-box">
-              <div class="kpi-icon">💼</div>
-              <div class="kpi-number">EY</div>
-              <div class="kpi-label">Audit Intern (Ernst & Young)</div>
-            </div>
-
-            <div class="kpi-box">
-              <div class="kpi-icon">🌍</div>
-              <div class="kpi-number">C1</div>
-              <div class="kpi-label">Inglés Fluido (Estudios EE.UU.)</div>
-            </div>
-
-            <div class="kpi-box">
-              <div class="kpi-icon">🏆</div>
-              <div class="kpi-number">Premio</div>
-              <div class="kpi-label">Marketing Experience Global</div>
-            </div>
+          <div class="hero-video-footer">
+            <span>ADE &amp; Data Science · Intereses en IA, finanzas y deporte</span>
+            <a href="#videos" style="color: #60a5fa; text-decoration: none; font-weight: 600;">Ver los 3 vídeos ↓</a>
           </div>
         </div>
 
+      </div>
+
+      <!-- Banda compacta de métricas clave -->
+      <div class="container">
+        <div class="hero-kpi-strip" aria-label="Indicadores destacados">
+          <div class="hero-kpi-pill">
+            <div class="kpi-mini-icon">🎓</div>
+            <div>
+              <div class="kpi-mini-val">8,0 / 10</div>
+              <div class="kpi-mini-sub">Nota media últimos 2 años · ESIC</div>
+            </div>
+          </div>
+
+          <div class="hero-kpi-pill">
+            <div class="kpi-mini-icon">💼</div>
+            <div>
+              <div class="kpi-mini-val">EY · Audit</div>
+              <div class="kpi-mini-sub">Audit Intern (Ernst &amp; Young)</div>
+            </div>
+          </div>
+
+          <div class="hero-kpi-pill">
+            <div class="kpi-mini-icon">🌍</div>
+            <div>
+              <div class="kpi-mini-val">Inglés C1</div>
+              <div class="kpi-mini-sub">Estudios en EE.UU. y Uruguay</div>
+            </div>
+          </div>
+
+          <div class="hero-kpi-pill">
+            <div class="kpi-mini-icon">🏆</div>
+            <div>
+              <div class="kpi-mini-val">Premio Global</div>
+              <div class="kpi-mini-sub">Marketing Experience · MVP Fútbol</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: EXPERIENCIA PROFESIONAL Y VOLUNTARIADO (CON LOGOS)
+         ========================================================================== -->
+    <section class="section" id="experiencia" aria-labelledby="experiencia-heading">
+      <div class="container">
+
+        <div class="section-header-wrap">
+          <span class="section-tag">Trayectoria Real</span>
+          <h2 id="experiencia-heading" class="section-main-title">
+            Experiencia Profesional &amp; <span class="grad-text">Voluntariado</span>
+          </h2>
+          <p class="section-lead">
+            Auditoría financiera en Big Four, representación universitaria y compromiso social activo en Madrid.
+          </p>
+        </div>
+
+        <div class="exp-cards-grid">
+
+          <!-- 1. ERNST & YOUNG (EY) -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #ffe600, #f59e0b);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de Ernst and Young EY">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EY">
+                  <rect width="100" height="100" fill="#1b1b22"/>
+                  <polygon points="16,38 84,14 84,29 16,47" fill="#FFE600"/>
+                  <text x="18" y="82" font-family="Arial Black, Plus Jakarta Sans, sans-serif" font-weight="900" font-size="40" fill="#FFFFFF" letter-spacing="-1">EY</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">Audit Intern</h3>
+                <div class="org-meta-company">Ernst &amp; Young (EY)</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>01/2026 – 07/2026 · Madrid</span>
+              <span class="org-type-pill pill-work">Experiencia</span>
+            </div>
+
+            <ul class="org-bullets">
+              <li>Participación en procesos de auditoría externa, revisión y análisis financiero para clientes de sectores de energía, inversión y retail.</li>
+              <li>Verificación de estados contables y comprobación del cumplimiento de la normativa aplicable.</li>
+            </ul>
+
+            <div class="org-tags">
+              <span class="org-tag">Auditoría</span>
+              <span class="org-tag">Análisis Financiero</span>
+              <span class="org-tag">Energía &amp; Retail</span>
+            </div>
+          </article>
+
+          <!-- 2. ESIC UNIVERSITY -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #0057d9, #38bdf8);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de ESIC University">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESIC">
+                  <defs>
+                    <linearGradient id="esicGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#003DA5"/>
+                      <stop offset="100%" stop-color="#0072CE"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#esicGrad)"/>
+                  <rect x="12" y="18" width="76" height="4" rx="2" fill="#38BDF8"/>
+                  <text x="50" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF" letter-spacing="1">ESIC</text>
+                  <text x="50" y="79" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="600" font-size="10.5" fill="#BAE6FD" letter-spacing="1.6">UNIVERSITY</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">Field Sales</h3>
+                <div class="org-meta-company">ESIC University</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>03/2025 · Madrid</span>
+              <span class="org-type-pill pill-uni">Experiencia</span>
+            </div>
+
+            <ul class="org-bullets">
+              <li>Representación de ESIC University en la feria educativa AULA 2025, asesorando a futuros estudiantes sobre la oferta académica.</li>
+              <li>Apoyo directo en acciones de marketing y comunicación orientadas a la captación de nuevos alumnos.</li>
+            </ul>
+
+            <div class="org-tags">
+              <span class="org-tag">AULA 2025</span>
+              <span class="org-tag">Comunicación</span>
+              <span class="org-tag">Marketing</span>
+            </div>
+          </article>
+
+          <!-- 3. APS MásESIC · Fundación Psico Ballet Maite León -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #10b981, #06b6d4);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de APS MásESIC y Psico Ballet Maite León">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="APS MásESIC">
+                  <defs>
+                    <linearGradient id="volGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#059669"/>
+                      <stop offset="100%" stop-color="#0891B2"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#volGrad)"/>
+                  <circle cx="50" cy="34" r="11" fill="#FFFFFF" opacity="0.95"/>
+                  <path d="M28 65 C34 48, 66 48, 72 65" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M50 54 L50 75 M39 64 L61 64" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round"/>
+                  <text x="50" y="90" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="10.5" fill="#ECFDF5" letter-spacing="1">APS MásESIC</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">Voluntariado Social</h3>
+                <div class="org-meta-company">APS MásESIC · Psico Ballet Maite León</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>01/2025 – 07/2025 · Madrid</span>
+              <span class="org-type-pill pill-vol">Voluntariado</span>
+            </div>
+
+            <ul class="org-bullets">
+              <li>Desarrollo de un proyecto social en colaboración con la fundación Psico Ballet Maite León.</li>
+              <li>Diseño de acciones de comunicación, organización y promoción de una jornada de puertas abiertas para dar visibilidad a su labor con personas con discapacidad.</li>
+            </ul>
+
+            <div class="org-tags">
+              <span class="org-tag">Impacto Social</span>
+              <span class="org-tag">Eventos</span>
+              <span class="org-tag">Inclusión</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: FORMACIÓN ACADÉMICA E INTERNACIONAL (CON LOGOS)
+         ========================================================================== -->
+    <section class="section" id="formacion" style="padding-top: 1rem;" aria-labelledby="formacion-heading">
+      <div class="container">
+
+        <div class="section-header-wrap">
+          <span class="section-tag">Educación Internacional</span>
+          <h2 id="formacion-heading" class="section-main-title">
+            Formación <span class="grad-text">Académica</span>
+          </h2>
+          <p class="section-lead">
+            Sólida base en empresa y ciencia de datos enriquecida con experiencias académicas en Estados Unidos y Uruguay.
+          </p>
+        </div>
+
+        <div class="exp-cards-grid">
+
+          <!-- ESIC University -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #2563eb, #60a5fa);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de ESIC University">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ESIC">
+                  <rect width="100" height="100" fill="#003DA5"/>
+                  <rect x="12" y="18" width="76" height="4" rx="2" fill="#38BDF8"/>
+                  <text x="50" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF" letter-spacing="1">ESIC</text>
+                  <text x="50" y="79" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="600" font-size="10.5" fill="#BAE6FD" letter-spacing="1.6">UNIVERSITY</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">Grado en ADE y Data Science</h3>
+                <div class="org-meta-company">ESIC University · Madrid</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>2022 – Actualidad</span>
+              <span class="org-type-pill pill-uni">Último año</span>
+            </div>
+
+            <div class="edu-grade-badge">⭐ Nota media últimos 2 años: 8,0</div>
+
+            <ul class="org-bullets">
+              <li><strong>Mención honorífica</strong> en Análisis de balances.</li>
+              <li>Formación híbrida en dirección financiera, ciencia de datos, SQL, Python e inteligencia artificial.</li>
+            </ul>
+          </article>
+
+          <!-- ORT Uruguay -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #0ea5e9, #38bdf8);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de Universidad ORT Uruguay">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ORT Uruguay">
+                  <rect width="100" height="100" fill="#7F1D1D"/>
+                  <circle cx="50" cy="46" r="28" fill="none" stroke="#FDE68A" stroke-width="3.5"/>
+                  <text x="50" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" letter-spacing="1">ORT</text>
+                  <text x="50" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="10.5" fill="#FECACA" letter-spacing="1.8">URUGUAY</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">Intercambio Internacional (4.º)</h3>
+                <div class="org-meta-company">Universidad ORT Uruguay · Montevideo</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>2025 · Montevideo</span>
+              <span class="org-type-pill pill-vol">Intercambio</span>
+            </div>
+
+            <div class="edu-grade-badge">⭐ Nota media: 8,3</div>
+
+            <ul class="org-bullets">
+              <li>Experiencia académica internacional en 4.º curso orientada a negocios globales y analítica.</li>
+              <li>Capacidad de adaptación, trabajo colaborativo y comunicación intercultural.</li>
+            </ul>
+          </article>
+
+          <!-- Goffstown High School -->
+          <article class="org-card" style="--card-accent: linear-gradient(90deg, #8b5cf6, #ec4899);">
+            <div class="org-card-header">
+              <div class="org-logo-box" aria-label="Logotipo de Goffstown High School">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GHS USA">
+                  <rect width="100" height="100" fill="#1E1B4B"/>
+                  <path d="M50 14 L80 26 V52 C80 71 66 82 50 88 C34 82 20 71 20 52 V26 Z" fill="#4338CA" stroke="#FACC15" stroke-width="3"/>
+                  <text x="50" y="54" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">GHS</text>
+                  <text x="50" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="10" fill="#FDE047" letter-spacing="1.4">NH · USA</text>
+                </svg>
+              </div>
+              <div>
+                <h3 class="org-meta-title">2.º de Bachillerato</h3>
+                <div class="org-meta-company">Goffstown High School · EE.UU.</div>
+              </div>
+            </div>
+
+            <div class="org-period-row">
+              <span>2021 – 2022 · New Hampshire</span>
+              <span class="org-type-pill pill-work">EE.UU.</span>
+            </div>
+
+            <div class="edu-grade-badge">⭐ Nota media: 9,1 · MVP Soccer</div>
+
+            <ul class="org-bullets">
+              <li>Año académico completo en Estados Unidos con inmersión lingüística total (Inglés nivel C1).</li>
+              <li>Galardonado como <strong>MVP</strong> del equipo Varsity Soccer.</li>
+            </ul>
+          </article>
+
+        </div>
       </div>
     </section>
 
